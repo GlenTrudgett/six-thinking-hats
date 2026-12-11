@@ -187,9 +187,9 @@ docker run --rm --read-only --cap-drop ALL --add-host=host.docker.internal:host-
   -e SIXHATS_LLM__LOCAL__BASE_URL=http://host.docker.internal:8080/v1 \
   -e SIXHATS_LLM__LOCAL__ALLOW_NON_LOOPBACK=true sixhats run "..."
 ```
-A nightly workflow rebuilds the image and runs the full suite and `pip-audit`. To also run the live tests
-nightly, add an `ANTHROPIC_API_KEY` repository secret and set the repository variable
-`SIXHATS_NIGHTLY_LIVE` to `true`.
+The Nightly workflow rebuilds the image and runs the full suite and `pip-audit`. It no longer runs on a
+schedule: start it by hand from the Actions tab (Nightly > Run workflow). To include the live tests, add an
+`ANTHROPIC_API_KEY` repository secret and set the repository variable `SIXHATS_NIGHTLY_LIVE` to `true`.
 
 ## Check against a real model (live tests)
 The normal test suite runs offline with fake models. To check a real model, opt in explicitly:
