@@ -1,8 +1,7 @@
 name: Nightly
 # Slow or external checks that should not block every pull request.
+# Run by hand only (Actions > Nightly > Run workflow); the nightly schedule is switched off.
 on:
-  schedule:
-    - cron: "43 15 * * *" # 02:43 Sydney time
   workflow_dispatch:
 permissions:
   contents: read
